@@ -1,0 +1,17 @@
+curls:
+register:
+curl -X POST http://localhost:5000/auth/register ^
+  -H "Content-Type: application/json" ^
+  -d "{\"name\":\"Ravi Salon\",\"shopId\":\"\",\"phone\":\"9876500000\",\"password\":\"pass123\",\"latitude\":14.4426,\"longitude\":79.9865,\"address\":\"Nellore\"}"
+
+
+login:
+curl -X POST http://localhost:5000/auth/login ^
+  -H "Content-Type: application/json" ^
+  -d "{\"phone\":\"9876500000\",\"password\":\"pass123\"}"
+
+
+update status:
+curl -X PUT "http://localhost:5000/barber/status" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MTYwYjEzZTlmMTQ1YzgwMzhjMWUwNyIsImlhdCI6MTc2MzA1Mjc5OCwiZXhwIjoxNzYzNjU3NTk4fQ.IQQrdq4i1Q1YKJtkXePmQa6AJZ0Ni4OuWa4RQ7HPNsE" -H "Content-Type: application/json" -d "{\"status\":\"FREE\"}"
+{"message":"Status updated","status":"FREE","lastUpdated":"2025-11-13T16:56:45.911Z"}
+
